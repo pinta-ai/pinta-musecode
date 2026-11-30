@@ -1,5 +1,7 @@
 # pinta-musecode
 
+Masking is done by the Pinta manager. If you point the OTLP endpoint somewhere else without the manager, the original text is sent as-is.
+
 Pinta AI adapter for **Meta Muse Code** — forwards Muse Code lifecycle hook
 events to an OTLP collector and, optionally, enforces guard decisions.
 
