@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5-rc.1
+
+### Changed
+
+- Bundle Core `0.12.0-rc.1`. Core now optionally sends the original guard copy (no `pinta.facts`)
+  only when the manager-written guard endpoint carries `?guard_copy=original` and is loopback.
+  No behavior change otherwise.
+
 ## 0.4.4 - 2026-11-27
 
 ### Changed
