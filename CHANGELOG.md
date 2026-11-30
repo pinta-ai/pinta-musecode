@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5-rc.2
+
+### Changed
+
+- Bundle Core `0.13.0-rc.1`. Core no longer detects or masks: spans carry the original text plus a
+  `pinta.mask_hints` attribute, and the Pinta manager masks. No `pinta.facts` / `pinta.credential_matches`.
+- Removed `src/core/redact.ts` (re-exported APIs that Core removed).
+
 ## 0.4.5-rc.1
 
 ### Changed

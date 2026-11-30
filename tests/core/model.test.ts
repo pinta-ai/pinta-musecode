@@ -19,7 +19,10 @@ describe("Muse's event-local reported model", () => {
     expect(actual["muse.provider"]).toBe("meta");
     expect(actual["muse.turn_id"]).toBe("turn");
     expect(actual["muse.request_id"]).toBe("request");
-    expect(actual["muse.tool_input"]).not.toContain("secretpw");
+    // Core no longer masks: the original text goes out, the manager masks it.
+    expect(actual["muse.tool_input"]).toContain("secretpw");
+    expect(actual["pinta.facts"]).toBeUndefined();
+    // `pinta.mask_hints` is added by buildPayload (covered in tests/model-otlp.test.ts).
     expect(event.tool_input.command).toBe("mysql -psecretpw");
   });
 

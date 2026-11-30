@@ -92,12 +92,15 @@ describe("built Muse hooks → loopback OTLP", () => {
     expect(guarded).toHaveLength(0); // Muse has no post-tool guard channel.
     expect(received).toHaveLength(1);
     for (const payload of received) {
-      expect(JSON.parse(String(attrs(payload)["pinta.facts"])).items).toMatchObject([
-        { secrets: { count: 1, origins: ["attributes"] } },
-        { secrets: { count: 1, origins: ["toolOutput"] } },
-      ]);
-      expect(JSON.stringify(payload)).not.toContain(inputKey);
-      expect(JSON.stringify(payload)).not.toContain(outputKey);
+      // Core no longer detects or masks: no facts, the original text is present,
+      // and the manager is told how to mask through `pinta.mask_hints`.
+      expect(attrs(payload)["pinta.facts"]).toBeUndefined();
+      expect(attrs(payload)["pinta.credential_matches"]).toBeUndefined();
+      const hints = JSON.parse(String(attrs(payload)["pinta.mask_hints"]));
+      expect(hints.v).toBe(1);
+      expect(hints.bash).toContain("muse.tool_input");
+      expect(JSON.stringify(payload)).toContain(inputKey);
+      expect(JSON.stringify(payload)).toContain(outputKey);
     }
   });
 
@@ -117,7 +120,9 @@ describe("built Muse hooks → loopback OTLP", () => {
         "muse.model": "muse-model-v1", "muse.model_source": "reported:model",
         "muse.provider": "meta", "muse.session_id": "s", "muse.turn_id": "turn",
       });
-      expect(attrs(payload)["muse.tool_input"]).not.toContain("secretpw");
+      expect(attrs(payload)["muse.tool_input"]).toContain("secretpw");
+      expect(attrs(payload)["pinta.facts"]).toBeUndefined();
+      expect(JSON.parse(String(attrs(payload)["pinta.mask_hints"])).bash).toContain("muse.tool_input");
     }
     expect(guarded).toHaveLength(2);
     const before = received.find((p) => attrs(p)["muse.hook"] === "PreToolUse")!;
