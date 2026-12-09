@@ -14,13 +14,12 @@ import { isGuardEvent, isLlmCallEvent, resolveEventName } from "./core/types.js"
 import type { BaseEvent } from "./core/types.js";
 import { handleGuardEvent } from "./handlers/guard-event.js";
 import { handleDefault, handleObserve, handleUserPrompt } from "./handlers/observe.js";
+import { readHookInput } from "@pinta-ai/core";
 
+// Long string values are cut while streaming, where the span cuts them
+// anyway, so a huge tool output cannot balloon this process.
 async function readStdin(): Promise<string> {
-  const chunks: Buffer[] = [];
-  for await (const chunk of process.stdin) {
-    chunks.push(chunk as Buffer);
-  }
-  return Buffer.concat(chunks).toString("utf-8");
+  return readHookInput(process.stdin);
 }
 
 /**
